@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма заявки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Форма заявки</h1>
+        <form action="index.php" method="post">
+            <div class="form-group">
+                <label for="name">ФИО</label>
+                <input type="text" id="name" name="name" required>
+                <div class="error"><?php echo isset($name_error) ? $name_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" pattern="^\+?[0-9]{1,15}$" required>
+                <div class="error"><?php echo isset($phone_error) ? $phone_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+                <div class="error"><?php echo isset($email_error) ? $email_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Дата рождения</label>
+                <input type="date" id="dob" name="dob" required>
+                <div class="error"><?php echo isset($dob_error) ? $dob_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Пол</label>
+                <input type="radio" id="male" name="gender" value="male" required> Мужчина
+                <input type="radio" id="female" name="gender" value="female" required> Женщина
+                <div class="error"><?php echo isset($gender_error) ? $gender_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="languages">Любимый язык программирования</label>
+                <select name="languages[]" id="languages" multiple required>
+                    <option value="Pascal">Pascal</option>
+                    <option value="C">C</option>
+                    <option value="C++">C++</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="PHP">PHP</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="Haskell">Haskell</option>
+                    <option value="Clojure">Clojure</option>
+                    <option value="Prolog">Prolog</option>
+                    <option value="Scala">Scala</option>
+                    <option value="Go">Go</option>
+                </select>
+                <div class="error"><?php echo isset($languages_error) ? $languages_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="bio">Биография</label>
+                <textarea id="bio" name="bio" rows="4" required></textarea>
+                <div class="error"><?php echo isset($bio_error) ? $bio_error : ''; ?></div>
+            </div>
+
+            <div class="form-group">
+                <label for="contract">С контрактом ознакомлен(а)</label>
+                <input type="checkbox" id="contract" name="contract" value="1" required>
+                <div class="error"><?php echo isset($contract_error) ? $contract_error : ''; ?></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Сохранить</button>
+        </form>
+    </div>
+</body>
+</html>
